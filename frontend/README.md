@@ -1,6 +1,7 @@
 # Movie Recommender — React Frontend
 
 ## Tech Stack
+
 - React 18 + Vite (JavaScript)
 - React Router v6 — client-side routing
 - Axios — API calls with automatic JWT injection
@@ -47,40 +48,53 @@ src/
 ### 1. Install dependencies
 
 ```bash
-cd movie-recommender-frontend
+cd frontend
 npm install
 ```
 
 ### 2. Make sure the backend is running
 
+Before starting the React dev server, ensure the FastAPI backend is running:
+
 ```bash
-# In the backend folder
+# In a separate terminal, from the backend folder
+cd ../backend
+python -m venv venv
+source venv/bin/activate      # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+
+# Generate ML model files (see backend README for details)
+jupyter notebook ml_models/Movie\ Recommender\ System.ipynb
+
+# Set up PostgreSQL and .env (see backend README steps 3-4)
+
+# Start the server
 uvicorn main:app --reload --port 8000
 ```
-
-Vite proxies all `/api` requests to `http://localhost:8000` automatically.
-No extra environment variable is needed for development.
 
 ### 3. Start the dev server
 
 ```bash
+# From the frontend folder
 npm run dev
 ```
 
-Visit http://localhost:3000
+Visit http://localhost:5173 (or the port shown in your terminal)
+
+**Dev proxy:** Vite automatically proxies all `/api` requests to `http://localhost:8000`
 
 ---
 
 ## Pages & Routes
 
-| Route          | Page           | Auth required | Description                          |
-|----------------|----------------|---------------|--------------------------------------|
-| `/login`       | LoginPage      | No            | Sign in with email + password        |
-| `/signup`      | SignupPage     | No            | Register + pick liked genres         |
-| `/`            | HomePage       | Yes           | Genre-personalized movie feed        |
-| `/movie/:id`   | MoviePage      | Yes           | Full detail + similar movies         |
-| `/search?q=`   | SearchPage     | Yes           | Search by title or genre             |
-| `/profile`     | ProfilePage    | Yes           | Edit genre preferences               |
+| Route        | Page        | Auth required | Description                   |
+| ------------ | ----------- | ------------- | ----------------------------- |
+| `/login`     | LoginPage   | No            | Sign in with email + password |
+| `/signup`    | SignupPage  | No            | Register + pick liked genres  |
+| `/`          | HomePage    | Yes           | Genre-personalized movie feed |
+| `/movie/:id` | MoviePage   | Yes           | Full detail + similar movies  |
+| `/search?q=` | SearchPage  | Yes           | Search by title or genre      |
+| `/profile`   | ProfilePage | Yes           | Edit genre preferences        |
 
 ---
 

@@ -31,13 +31,12 @@ backend/
 │   ├── auth.py              # /api/auth/* endpoints
 │   └── movies.py            # /api/movies/* endpoints
 │
-└── ml_models/               # ← Place your .pkl files here
-    ├── movies.pkl            # Movies DataFrame (used for search/genre feed)
-    ├── movies_dict.pkl       # Movies dictionary (alternate serialisation)
-    ├── similarity.pkl        # Precomputed cosine-similarity matrix
-    ├── Movie Recommender System.ipynb  # Notebook used to generate .pkl files
+└── ml_models/               # ← ML models & datasets
+    ├── Movie Recommender System.ipynb  # Notebook to generate .pkl files
     ├── tmdb_5000_movies.csv  # Raw TMDB movies dataset
     └── tmdb_5000_credits.csv # Raw TMDB credits dataset
+
+    # ⚠️  .pkl files are in .gitignore (see below to regenerate)
 ```
 
 ## Setup
@@ -51,12 +50,29 @@ source venv/bin/activate        #For Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 2. Add your .pkl files
+### 2. Generate the ML model files (.pkl)
 
-The `ml_models/` folder already contains the required pickle files. If you
-need to regenerate them, open `ml_models/Movie Recommender System.ipynb` and
-run all cells — it will produce `movies.pkl`, `movies_dict.pkl`, and
-`similarity.pkl` from the bundled CSV files.
+The pickle files (`movies.pkl`, `movies_dict.pkl`, `similarity.pkl`) are required for the recommendation engine but are **not included in the repository** (added to `.gitignore`).
+
+To generate them:
+
+1. Open `ml_models/Movie Recommender System.ipynb` in Jupyter
+
+   ```bash
+   jupyter notebook ml_models/Movie\ Recommender\ System.ipynb
+   ```
+
+2. Run all cells — this will:
+   - Load `tmdb_5000_movies.csv` and `tmdb_5000_credits.csv`
+   - Build the ML model using content-based filtering
+   - Export `movies.pkl`, `movies_dict.pkl`, and `similarity.pkl` to `ml_models/`
+
+3. Verify the files exist:
+   ```bash
+   ls ml_models/*.pkl
+   ```
+
+> **⚠️ Note:** These files are in `.gitignore` because they are too large (~40MB) to store in version control. Always regenerate them locally after cloning.
 
 ### 3. Set up PostgreSQL
 
