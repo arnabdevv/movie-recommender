@@ -1,0 +1,142 @@
+# Backend - Python
+backend/__pycache__/
+backend/*.py[cod]
+backend/*$py.class
+backend/*.so
+backend/.Python
+backend/build/
+backend/develop-eggs/
+backend/dist/
+backend/downloads/
+backend/eggs/
+backend/.eggs/
+backend/lib/
+backend/lib64/
+backend/parts/
+backend/sdist/
+backend/var/
+backend/wheels/
+backend/pip-wheel-metadata/
+backend/share/python-wheels/
+backend/*.egg-info/
+backend/.installed.cfg
+backend/*.egg
+backend/MANIFEST
+
+# Virtual Environment
+backend/venv/
+backend/env/
+backend/.venv
+backend/.env.local
+backend/.env.*.local
+
+# Environment variables (IMPORTANT: Keep .env.example, ignore .env)
+backend/.env
+!backend/.env.example
+
+# FastAPI/Uvicorn
+backend/.uvicorn/
+backend/app.log
+backend/logs/
+backend/core/__pycache__/
+backend/models/__pycache__/
+backend/schemas/__pycache__/
+backend/routers/__pycache__/
+backend/services/__pycache__/
+
+backend/*__pycache__/
+
+# Database
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+backend/data/
+
+# Machine Learning
+backend/ml_models/__pycache__/
+backend/ml_models/*.pkl
+backend/ml_models/*.joblib
+backend/ml_models/*.h5
+backend/ml_models/model_cache/
+
+# IDE and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.code-workspace
+.sublime-project
+.sublime-workspace
+*.iml
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Frontend - Node.js
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/out/
+
+# npm
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/lerna-debug.log*
+frontend/package-lock.json
+frontend/yarn.lock
+frontend/.npm
+
+# Environment variables (frontend)
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+!frontend/.env.example
+
+# Browser cache
+frontend/.cache/
+
+# Testing
+frontend/coverage/
+backend/.coverage
+backend/.pytest_cache/
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.windows-build-tools
+
+# Miscellaneous
+*.log
+*.pot
+*.mo
+.env.backup
+.venv.bak
+env.bak
+venv.bak
+*.bak
+*.swp
+.tmp/
+tmp/
+.cache/
+
+# IDE Plugins/Extensions
+.vscode-test/
+.history/
+
+# Local development
+.local/
+local/
+docker-compose.override.yml
