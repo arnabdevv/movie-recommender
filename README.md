@@ -7,7 +7,7 @@ A full-stack movie recommendation web application built with **FastAPI** (Python
 ## 🎯 Features
 
 - **User Authentication** — Sign up, login, and secure JWT-based sessions
-- **Personalized Recommendations** — Get movie suggestions based on your favorite genres
+- **Content-based Recommendations** — Get movie suggestions based on content similarity to selected movies
 - **Movie Search** — Search by title or filter by genre
 - **Movie Details** — View full movie info, ratings, and similar recommendations
 - **Genre Preferences** — Update your favorite genres anytime
@@ -23,7 +23,7 @@ A full-stack movie recommendation web application built with **FastAPI** (Python
 - **PostgreSQL** — Production-grade relational database
 - **SQLAlchemy ORM** — Database abstraction layer
 - **JWT** — Secure token-based authentication
-- **scikit-learn** — Machine learning recommendation engine
+- **scikit-learn** — Vector representation and similarity computation
 - **TMDB API** — Real movie data integration
 
 ### Frontend
@@ -145,7 +145,7 @@ Frontend will be available at http://localhost:5173
 | POST   | `/api/auth/login`         | Login user              |
 | GET    | `/api/auth/me`            | Get current user        |
 | POST   | `/api/auth/logout`        | Logout user             |
-| GET    | `/api/movies/feed`        | Personalized movie feed |
+| GET    | `/api/movies/feed`        | Movie recommendations by genre |
 | GET    | `/api/movies/search?q=`   | Search movies by title  |
 | GET    | `/api/movies/:id`         | Get movie details       |
 | GET    | `/api/movies/:id/similar` | Get similar movies      |
@@ -156,23 +156,30 @@ See [backend README](./backend/README.md) for full API documentation.
 
 ## 🧠 How It Works
 
-1. **User Registration:** User signs up with name, email, password, and picks favorite genres
-2. **Authentication:** Backend returns JWT token, stored in browser localStorage
-3. **Personalized Feed:** User sees movies from favorite genres, sorted by popularity
-4. **Recommendations:** Clicking a movie shows similar recommendations based on:
-   - Movie genre overlap
-   - Plot similarity (using TF-IDF vectors)
-   - Cosine similarity scoring
+The recommendation engine uses **content-based filtering** with vector similarity:
+
+1. **Feature Extraction:** Movie data is converted to numerical vectors using CountVectorizer (Bag of Words) with these features:
+   - Genres
+   - Overview (plot description)
+   - Keywords
+   - Cast
+   - Crew
+
+2. **Similarity Calculation:** Cosine similarity is computed between all movie vectors to build a similarity matrix
+
+3. **User Recommendations:** When you select a movie, the system queries the similarity matrix and returns the most similar movies ranked by similarity score
+
+4. **Authentication:** User login/signup is handled via JWT tokens stored in browser localStorage
 
 ---
 
 ## ⚠️ Important Notes
 
-### .pkl Files (ML Models)
+### .pkl Files (Vectorized Data)
 
-The pickle files (`movies.pkl`, `movies_dict.pkl`, `similarity.pkl`) are **not included** in the repository due to their large size (~40MB).
+The pickle files (`movies.pkl`, `movies_dict.pkl`, `similarity.pkl`) contain the vectorized movie data and precomputed similarity matrix. They are **not included** in the repository due to their large size (~40MB).
 
-**You must generate them locally** by running the Jupyter notebook (see Backend Setup step 3).
+**You must generate them locally** by running the Jupyter notebook (see Backend Setup step 3). The notebook vectorizes movie features using CountVectorizer and computes cosine similarity scores.
 
 ### Environment Variables
 
